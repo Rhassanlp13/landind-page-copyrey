@@ -19,18 +19,9 @@
   <link rel="stylesheet" href="styles.css" />
 
   <style>
-    /* ---------- Estilos específicos del admin ---------- */
     body { padding-top: 0; }
-
-    .admin-main {
-      padding: 92px 0 4rem;
-      min-height: 100vh;
-    }
-
-    .admin-login-wrap {
-      max-width: 420px;
-      margin: 0 auto;
-    }
+    .admin-main { padding: 92px 0 4rem; min-height: 100vh; }
+    .admin-login-wrap { max-width: 420px; margin: 0 auto; }
 
     .admin-card {
       background: linear-gradient(180deg, var(--card), var(--bg-2));
@@ -41,21 +32,13 @@
     }
     .admin-card h2 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 1px;
-      margin-bottom: .3rem;
+      font-size: 1.8rem; letter-spacing: 1px; margin-bottom: .3rem;
     }
     .admin-card h3 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: .8px;
-      margin-bottom: 1rem;
+      font-size: 1.4rem; letter-spacing: .8px; margin-bottom: 1rem;
     }
-    .admin-card > p {
-      color: var(--muted);
-      font-size: .85rem;
-      margin-bottom: 1.2rem;
-    }
+    .admin-card > p { color: var(--muted); font-size: .85rem; margin-bottom: 1.2rem; }
 
     .admin-header {
       display: flex; flex-wrap: wrap; gap: 1rem;
@@ -63,76 +46,47 @@
       margin-bottom: 1.5rem;
     }
     .admin-header h2 { margin: 0; }
-    .admin-header p {
-      color: var(--muted);
-      font-size: .8rem;
-      margin-top: .2rem;
-    }
+    .admin-header p { color: var(--muted); font-size: .8rem; margin-top: .2rem; }
 
-    /* Formularios */
     .form-group { display: flex; flex-direction: column; gap: .35rem; }
-    .form-group label {
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .form-group label { font-size: .75rem; font-weight: 600; color: var(--muted); }
     .form-group input,
     .form-group textarea,
     .form-group select {
-      width: 100%;
-      padding: .7rem .9rem;
-      border-radius: 10px;
-      background: #0e1119;
-      border: 1px solid var(--border);
-      color: var(--text);
+      width: 100%; padding: .7rem .9rem;
+      border-radius: 10px; background: #0e1119;
+      border: 1px solid var(--border); color: var(--text);
       font-size: .88rem;
       transition: border-color .2s ease, box-shadow .2s ease;
     }
     .form-group input:focus,
     .form-group textarea:focus,
     .form-group select:focus {
-      outline: none;
-      border-color: rgba(229,9,20,.6);
+      outline: none; border-color: rgba(229,9,20,.6);
       box-shadow: 0 0 0 3px rgba(229,9,20,.13);
     }
     .form-group textarea { resize: vertical; min-height: 88px; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.2rem; }
     @media (min-width: 640px) {
       .form-grid { grid-template-columns: 1fr 1fr; }
       .form-group.full { grid-column: 1 / -1; }
     }
 
-    .form-actions {
-      display: flex; flex-wrap: wrap; gap: .6rem;
-      align-items: center;
-    }
-
-    .msg {
-      margin-top: .8rem;
-      font-size: .82rem;
-      min-height: 1.2em;
-    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .msg { margin-top: .8rem; font-size: .82rem; min-height: 1.2em; }
     .msg.success { color: #4ade80; }
     .msg.error   { color: #ff7b81; }
 
-    /* Lista de productos */
     .product-row {
       display: flex; flex-wrap: wrap; gap: .8rem;
       align-items: center; justify-content: space-between;
-      padding: .8rem 0;
-      border-bottom: 1px dashed var(--border);
+      padding: .8rem 0; border-bottom: 1px dashed var(--border);
     }
     .product-row:last-child { border-bottom: none; }
 
     .product-info {
-      flex: 1; min-width: 200px;
-      font-size: .88rem;
+      flex: 1; min-width: 200px; font-size: .88rem;
       display: flex; align-items: center; gap: .6rem;
     }
     .product-thumb {
@@ -147,102 +101,63 @@
     .product-info .yr { color: var(--muted); font-size: .8rem; margin-left: .2rem; }
 
     .type-badge {
-      display: inline-block;
-      font-size: .6rem; font-weight: 700;
+      display: inline-block; font-size: .6rem; font-weight: 700;
       letter-spacing: .06em; text-transform: uppercase;
-      padding: .15rem .4rem;
-      border-radius: 5px;
-      background: rgba(255,183,3,.14);
-      color: var(--gold);
-      border: 1px solid rgba(255,183,3,.35);
-      margin-left: .3rem;
+      padding: .15rem .4rem; border-radius: 5px;
+      background: rgba(255,183,3,.14); color: var(--gold);
+      border: 1px solid rgba(255,183,3,.35); margin-left: .3rem;
     }
 
     .product-actions { display: flex; gap: .4rem; }
-    .product-actions .btn {
-      padding: .4rem .8rem;
-      font-size: .74rem;
-    }
-
-    .list-empty {
-      color: var(--muted);
-      font-size: .85rem;
-      text-align: center;
-      padding: 1.5rem 0;
-    }
-
-    .loading-text {
-      color: var(--muted);
-      font-size: .85rem;
-      text-align: center;
-      padding: 1rem 0;
-    }
+    .product-actions .btn { padding: .4rem .8rem; font-size: .74rem; }
+    .list-empty, .loading-text { color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem 0; }
 
     .btn-sm-outline {
-      border: 1px solid var(--border-2);
-      background: transparent;
-      color: var(--text);
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: border-color .2s, color .2s;
+      border: 1px solid var(--border-2); background: transparent;
+      color: var(--text); border-radius: 999px; cursor: pointer;
+      font-weight: 600; transition: border-color .2s, color .2s;
     }
     .btn-sm-outline:hover { border-color: var(--gold); color: var(--gold); }
 
     .btn-sm-red {
       border: 1px solid transparent;
       background: linear-gradient(135deg, #e50914, #ff3b30);
-      color: #fff;
-      border-radius: 999px;
-      cursor: pointer;
+      color: #fff; border-radius: 999px; cursor: pointer;
       font-weight: 600;
     }
     .btn-sm-red:hover { opacity: .9; }
 
     .nav-right-link {
-      font-size: .82rem;
-      color: var(--muted);
-      text-decoration: none;
-      padding: .5rem .9rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      transition: border-color .2s, color .2s;
+      font-size: .82rem; color: var(--muted); text-decoration: none;
+      padding: .5rem .9rem; border: 1px solid var(--border);
+      border-radius: 999px; transition: border-color .2s, color .2s;
     }
     .nav-right-link:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* --- Subida de imagen y TMDB --- */
-    .upload-row {
-      display: flex; flex-wrap: wrap; gap: .8rem; align-items: center;
-    }
+    .upload-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
     .upload-preview {
       width: 64px; height: 92px; border-radius: 10px;
       background: #0e1119; border: 1px solid var(--border);
       display: grid; place-items: center; overflow: hidden;
       flex-shrink: 0; font-size: 1.4rem; color: var(--muted);
     }
-    .upload-preview img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
+    .upload-preview img { width: 100%; height: 100%; object-fit: cover; }
     .file-label {
       display: inline-flex; align-items: center; gap: .4rem;
       padding: .55rem .9rem; border-radius: 999px;
       border: 1px solid var(--border-2); background: rgba(255,255,255,.04);
       color: var(--text); font-size: .78rem; font-weight: 600; cursor: pointer;
-      transition: border-color .2s, color .2s;
-      width: fit-content;
+      transition: border-color .2s, color .2s; width: fit-content;
     }
     .file-label:hover { border-color: var(--gold); color: var(--gold); }
     .file-label input { display: none; }
 
-    .tmdb-row {
-      display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
-    }
+    .tmdb-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
   </style>
 </head>
 
 <body>
 
-  <!-- Navbar simplificado -->
   <header class="navbar scrolled">
     <div class="container nav-inner">
       <a href="index.html" class="logo" aria-label="CopyRey - Inicio">
@@ -255,9 +170,7 @@
 
   <main class="admin-main">
 
-    <!-- ============================================================
-         VISTA LOGIN
-         ============================================================ -->
+    <!-- LOGIN -->
     <div id="loginView">
       <div class="container admin-login-wrap">
         <div class="admin-card">
@@ -279,9 +192,7 @@
       </div>
     </div>
 
-    <!-- ============================================================
-         VISTA ADMIN
-         ============================================================ -->
+    <!-- ADMIN -->
     <div id="adminView" style="display:none">
       <div class="container">
 
@@ -293,7 +204,6 @@
           <button id="logoutBtn" class="btn btn-outline">Cerrar sesión</button>
         </div>
 
-        <!-- Formulario añadir / editar -->
         <div class="admin-card">
           <h3 id="formTitle">Añadir producto</h3>
           <form id="productForm" novalidate>
@@ -310,7 +220,7 @@
               </div>
 
               <div class="form-group">
-                <label for="fTipo">Tipo *</label>
+                <label for="fTipo">Tipo * (se detecta solo con TMDB)</label>
                 <select id="fTipo" required>
                   <option value="Pelicula">Película</option>
                   <option value="Novela">Novela</option>
@@ -320,7 +230,7 @@
 
               <!-- Autocompletar con TMDB -->
               <div class="form-group full">
-                <label>Autocompletar datos desde TMDB (sinopsis, póster, géneros, año)</label>
+                <label>Autocompletar desde TMDB (sinopsis, póster, géneros, año y tipo Película/Novela/Serie)</label>
                 <div class="tmdb-row">
                   <button type="button" class="btn btn-outline" id="tmdbSearchBtn">
                     🔍 Buscar en TMDB
@@ -349,7 +259,6 @@
                 <textarea id="fSinopsis" rows="4" placeholder="Se rellena sola al buscar en TMDB o la escribes a mano."></textarea>
               </div>
 
-              <!-- Imagen: subir archivo o pegar URL -->
               <div class="form-group full">
                 <label>Póster / Imagen</label>
                 <div class="upload-row">
@@ -399,7 +308,6 @@
           </form>
         </div>
 
-        <!-- Lista -->
         <div class="admin-card">
           <h3>Productos existentes (<span id="countProducts">0</span>)</h3>
           <div id="productsList"></div>
@@ -417,7 +325,6 @@
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const TMDB_ENABLED = Boolean(TMDB_READ_TOKEN) && !TMDB_READ_TOKEN.startsWith('PEGA_');
 
-    /* ---------- DOM refs ---------- */
     const $  = (s) => document.querySelector(s);
     const loginView   = $('#loginView');
     const adminView   = $('#adminView');
@@ -493,6 +400,42 @@
 
 
     /* =========================================================
+       DETECTAR TIPO (Pelicula / Novela / Serie) DESDE TMDB
+       ========================================================= */
+    function detectarTipoTmdb(mediaType, details) {
+      if (mediaType === 'movie') return 'Pelicula';
+
+      // Es TV: determinar si es Novela o Serie
+      const genreIds   = (details.genres || []).map(g => g.id);
+      const lang       = (details.original_language || '').toLowerCase();
+      const countries  = (details.origin_country || []).map(c => c.toUpperCase());
+      const nameText   = ((details.name || '') + ' ' + (details.original_name || '')).toLowerCase();
+      const overview   = (details.overview || '').toLowerCase();
+
+      // Género Soap / Telenovela en TMDB (10766)
+      if (genreIds.includes(10766)) return 'Novela';
+
+      // K-Dramas, Turcas, Latinoamericanas / Españolas
+      const soapLangs = ['ko', 'tr', 'es', 'pt', 'th', 'zh', 'ja'];
+      const soapCountries = ['KR', 'TR', 'MX', 'CO', 'AR', 'CL', 'PE', 'VE', 'ES', 'PT', 'BR', 'TH', 'CN', 'TW', 'PH'];
+      const hasDramaRomance = genreIds.includes(18) || genreIds.includes(10749);
+
+      if (soapLangs.includes(lang) && hasDramaRomance && countries.some(c => soapCountries.includes(c))) {
+        // Si no es animación, acción/aventura, sci-fi o misterio puro → Novela
+        const excluir = genreIds.includes(16) || genreIds.includes(10759) || genreIds.includes(10765) || genreIds.includes(9648);
+        if (!excluir) return 'Novela';
+      }
+
+      // Palabras clave explícitas
+      if (/(telenovela|novela|k-drama|kdrama|turca|drama turco|drama coreano)/.test(nameText + ' ' + overview)) {
+        return 'Novela';
+      }
+
+      return 'Serie';
+    }
+
+
+    /* =========================================================
        SUBIR IMAGEN A SUPABASE STORAGE (bucket: product)
        ========================================================= */
     function setPreview(url) {
@@ -547,8 +490,18 @@
 
 
     /* =========================================================
-       BUSCAR EN TMDB (usa Bearer Token)
+       BUSCAR EN TMDB Y DETECTAR AUTOMÁTICAMENTE TIPO
        ========================================================= */
+    function normTxt(s) {
+      return String(s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9ñ\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     tmdbSearchBtn.addEventListener('click', async () => {
       if (!TMDB_ENABLED) {
         tmdbStatus.textContent = 'Falta TMDB_READ_TOKEN en config.js';
@@ -558,7 +511,6 @@
 
       const titulo = $('#fTitulo').value.trim();
       const anio   = parseInt($('#fAnio').value, 10);
-      const tipo   = $('#fTipo').value;
 
       if (!titulo) {
         tmdbStatus.textContent = 'Escribe primero el título.';
@@ -566,48 +518,77 @@
         return;
       }
 
-      tmdbStatus.textContent = 'Buscando en TMDB...';
+      tmdbStatus.textContent = 'Buscando en TMDB (película y serie/novela)...';
       tmdbStatus.className = 'msg';
 
       try {
-        const isMovie  = tipo === 'Pelicula';
-        const endpoint = isMovie ? 'movie' : 'tv';
-        const yearParam = anio ? (isMovie ? `&year=${anio}` : `&first_air_date_year=${anio}`) : '';
-
         const headers = {
           Authorization: `Bearer ${TMDB_READ_TOKEN}`,
           accept: 'application/json'
         };
 
-        const searchRes = await fetch(
-          `https://api.themoviedb.org/3/search/${endpoint}?language=es-ES&query=${encodeURIComponent(titulo)}${yearParam}`,
-          { headers }
-        );
-        if (!searchRes.ok) throw new Error(`TMDB ${searchRes.status}`);
+        const q = encodeURIComponent(titulo);
+        const yearMovie = anio ? `&year=${anio}` : '';
+        const yearTv    = anio ? `&first_air_date_year=${anio}` : '';
 
-        const searchData = await searchRes.json();
-        const first = searchData.results && searchData.results[0];
+        const [movieRes, tvRes] = await Promise.all([
+          fetch(`https://api.themoviedb.org/3/search/movie?language=es-ES&query=${q}${yearMovie}`, { headers })
+            .then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] })),
+          fetch(`https://api.themoviedb.org/3/search/tv?language=es-ES&query=${q}${yearTv}`, { headers })
+            .then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] }))
+        ]);
 
-        if (!first) {
-          tmdbStatus.textContent = 'No se encontró en TMDB. Prueba con otro título o año.';
+        const candidates = [];
+        (movieRes.results || []).slice(0, 5).forEach(item => candidates.push({ media_type: 'movie', item }));
+        (tvRes.results || []).slice(0, 5).forEach(item => candidates.push({ media_type: 'tv', item }));
+
+        if (!candidates.length) {
+          tmdbStatus.textContent = 'No se encontró en TMDB.';
           tmdbStatus.className = 'msg error';
           return;
         }
 
+        const qNorm = normTxt(titulo);
+        let best = null;
+        let bestScore = -1;
+
+        for (const c of candidates) {
+          const it = c.item;
+          const t1 = normTxt(it.title || it.name || '');
+          const t2 = normTxt(it.original_title || it.original_name || '');
+          let score = 0;
+
+          if (t1 === qNorm || t2 === qNorm) score += 10;
+          else if (t1.includes(qNorm) || qNorm.includes(t1)) score += 5;
+
+          const dateStr = it.release_date || it.first_air_date || '';
+          const itYear = parseInt(dateStr.slice(0, 4), 10);
+          if (anio && itYear === anio) score += 5;
+          else if (anio && Math.abs(itYear - anio) <= 1) score += 2;
+
+          score += (it.popularity || 0) * 0.01;
+
+          if (score > bestScore) {
+            bestScore = score;
+            best = c;
+          }
+        }
+
+        const endpoint = best.media_type === 'movie' ? 'movie' : 'tv';
         const detailsRes = await fetch(
-          `https://api.themoviedb.org/3/${endpoint}/${first.id}?language=es-ES`,
+          `https://api.themoviedb.org/3/${endpoint}/${best.item.id}?language=es-ES`,
           { headers }
         );
         if (!detailsRes.ok) throw new Error(`TMDB ${detailsRes.status}`);
         const details = await detailsRes.json();
 
-        /* Rellenar campos */
-        $('#fTmdbId').value = first.id;
+        const tipoDetectado = detectarTipoTmdb(best.media_type, details);
 
-        if (details.overview) {
-          $('#fSinopsis').value = details.overview;
-        }
+        // Rellenar campos
+        $('#fTipo').value = tipoDetectado;
+        $('#fTmdbId').value = details.id;
 
+        if (details.overview) $('#fSinopsis').value = details.overview;
         if (details.poster_path) {
           $('#fPosterPath').value = details.poster_path;
           const fullUrl = `https://image.tmdb.org/t/p/w500${details.poster_path}`;
@@ -615,16 +596,17 @@
           setPreview(fullUrl);
         }
 
+        if (details.genres && details.genres.length) {
+          $('#fGeneros').value = details.genres.map(g => g.name).join(', ');
+        }
+
         if (!anio && (details.release_date || details.first_air_date)) {
           const dateStr = details.release_date || details.first_air_date;
           $('#fAnio').value = dateStr.slice(0, 4);
         }
 
-        if (details.genres && details.genres.length) {
-          $('#fGeneros').value = details.genres.map(g => g.name).join(', ');
-        }
-
-        tmdbStatus.textContent = '✅ Datos traídos de TMDB: ' + (details.title || details.name || titulo);
+        const tituloMostrado = details.title || details.name || titulo;
+        tmdbStatus.textContent = `✅ Detectado como ${tipoDetectado}: ${tituloMostrado}`;
         tmdbStatus.className = 'msg success';
       } catch (err) {
         console.error(err);
@@ -809,10 +791,6 @@
       cancelBtn.style.display = 'none';
     }
 
-
-    /* =========================================================
-       HELPERS
-       ========================================================= */
     function escapeHTML(str = '') {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -822,8 +800,6 @@
         .replace(/'/g, '&#39;');
     }
 
-
-    /* ---------- INIT ---------- */
     checkSession();
   </script>
 </body>

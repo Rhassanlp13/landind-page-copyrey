@@ -1,19 +1,18 @@
 /* =====================================================================
-   CopyRey — script.js  (VERSIÓN FINAL con Bearer Token TMDB)
+   CopyRey — script.js
+   Detecta automáticamente si un título es Película, Novela o Serie
+   usando TMDB y lo coloca en la sección correcta en la web pública.
    ===================================================================== */
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, WHATSAPP_NUMBER, TMDB_READ_TOKEN } from './config.js';
 
-/* ---------- CONFIGURACIÓN LOCAL ---------- */
 const DEFAULT_MSG   = 'Hola CopyRey, quiero información sobre el catálogo y precios';
 const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w500';
 const TMDB_ENABLED  = Boolean(TMDB_READ_TOKEN) && !TMDB_READ_TOKEN.startsWith('PEGA_');
 
-/* ---------- CLIENTE SUPABASE ---------- */
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-/* ---------- DOM ---------- */
 const $  = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -45,6 +44,16 @@ function parseGeneros(raw) {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.map(g => String(g).trim()).filter(Boolean);
   return String(raw).split(/[,|]/).map(g => g.trim()).filter(Boolean);
+}
+
+function normTxt(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9ñ\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 
@@ -83,12 +92,41 @@ function closeMobileMenu() {
 
 
 /* =====================================================================
-   TMDB (usa Bearer Token en el header Authorization)
+   TMDB — Detectar tipo (Pelicula / Novela / Serie)
    ===================================================================== */
-async function tmdbFetch(path) {
+function detectarTipoTmdb(mediaType, details) {
+  if (mediaType === 'movie') return 'Pelicula';
+
+  const genreIds   = (details.genres || []).map(g => g.id);
+  const lang       = (details.original_language || '').toLowerCase();
+  const countries  = (details.origin_country || []).map(c => c.toUpperCase());
+  const nameText   = ((details.name || '') + ' ' + (details.original_name || '')).toLowerCase();
+  const overview   = (details.overview || '').toLowerCase();
+
+  // Soap / Telenovela
+  if (genreIds.includes(10766)) return 'Novela';
+
+  // K-Drama, Turca, Latina/Española
+  const soapLangs = ['ko', 'tr', 'es', 'pt', 'th', 'zh', 'ja'];
+  const soapCountries = ['KR', 'TR', 'MX', 'CO', 'AR', 'CL', 'PE', 'VE', 'ES', 'PT', 'BR', 'TH', 'CN', 'TW', 'PH'];
+  const hasDramaRomance = genreIds.includes(18) || genreIds.includes(10749);
+
+  if (soapLangs.includes(lang) && hasDramaRomance && countries.some(c => soapCountries.includes(c))) {
+    const excluir = genreIds.includes(16) || genreIds.includes(10759) || genreIds.includes(10765) || genreIds.includes(9648);
+    if (!excluir) return 'Novela';
+  }
+
+  if (/(telenovela|novela|k-drama|kdrama|turca|drama turco|drama coreano)/.test(nameText + ' ' + overview)) {
+    return 'Novela';
+  }
+
+  return 'Serie';
+}
+
+async function tmdbFetch(path, token) {
   const res = await fetch(`https://api.themoviedb.org/3${path}?language=es-ES`, {
     headers: {
-      Authorization: `Bearer ${TMDB_READ_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       accept: 'application/json'
     }
   });
@@ -101,31 +139,81 @@ async function enrichFromTmdb(item) {
 
   const haveSynopsis = Boolean(item.sinopsis && String(item.sinopsis).trim());
   const havePoster   = Boolean(item.imagen_url || item.poster_path);
-  if (haveSynopsis && havePoster) return item;
+
+  // Si ya tiene todo y tmdb_id, podemos aun así verificar tipo solo si se desea;
+  // aquí consultamos TMDB si falta sinopsis, póster o tmdb_id.
+  if (haveSynopsis && havePoster && item.tmdb_id) {
+    return item;
+  }
 
   try {
-    const isMovie  = item.tipo === 'Pelicula';
-    const endpoint = isMovie ? 'movie' : 'tv';
-    let data;
+    let mediaType = item.tipo === 'Pelicula' ? 'movie' : 'tv';
+    let data = null;
 
     if (item.tmdb_id) {
-      data = await tmdbFetch(`/${endpoint}/${item.tmdb_id}`);
+      // Intentar primero con el tipo actual; si falla, probar el otro
+      try {
+        data = await tmdbFetch(`/${mediaType}/${item.tmdb_id}`, TMDB_READ_TOKEN);
+      } catch (_) {
+        mediaType = mediaType === 'movie' ? 'tv' : 'movie';
+        data = await tmdbFetch(`/${mediaType}/${item.tmdb_id}`, TMDB_READ_TOKEN);
+      }
     } else {
-      const yearParam = isMovie
-        ? `year=${item.anio}`
-        : `first_air_date_year=${item.anio}`;
-      const search = await tmdbFetch(
-        `/search/${endpoint}?query=${encodeURIComponent(item.titulo)}&${yearParam}`
-      );
-      const first = search.results && search.results[0];
-      if (!first) return item;
-      data = await tmdbFetch(`/${endpoint}/${first.id}`);
+      // Buscar en movie y tv a la vez y elegir la mejor coincidencia
+      const q = encodeURIComponent(item.titulo);
+      const anio = item.anio ? `&year=${item.anio}` : '';
+      const anioTv = item.anio ? `&first_air_date_year=${item.anio}` : '';
+
+      const headers = { Authorization: `Bearer ${TMDB_READ_TOKEN}`, accept: 'application/json' };
+
+      const [movieRes, tvRes] = await Promise.all([
+        fetch(`https://api.themoviedb.org/3/search/movie?language=es-ES&query=${q}${anio}`, { headers })
+          .then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] })),
+        fetch(`https://api.themoviedb.org/3/search/tv?language=es-ES&query=${q}${anioTv}`, { headers })
+          .then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] }))
+      ]);
+
+      const candidates = [];
+      (movieRes.results || []).slice(0, 4).forEach(it => candidates.push({ media_type: 'movie', item: it }));
+      (tvRes.results || []).slice(0, 4).forEach(it => candidates.push({ media_type: 'tv', item: it }));
+
+      if (!candidates.length) return item;
+
+      const qNorm = normTxt(item.titulo);
+      let best = null, bestScore = -1;
+
+      for (const c of candidates) {
+        const it = c.item;
+        const t1 = normTxt(it.title || it.name || '');
+        const t2 = normTxt(it.original_title || it.original_name || '');
+        let score = 0;
+        if (t1 === qNorm || t2 === qNorm) score += 10;
+        else if (t1.includes(qNorm) || qNorm.includes(t1)) score += 5;
+
+        const dateStr = it.release_date || it.first_air_date || '';
+        const itYear = parseInt(dateStr.slice(0, 4), 10);
+        if (item.anio && itYear === item.anio) score += 5;
+        score += (it.popularity || 0) * 0.01;
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = c;
+        }
+      }
+
+      if (!best) return item;
+      mediaType = best.media_type;
+      data = await tmdbFetch(`/${mediaType}/${best.item.id}`, TMDB_READ_TOKEN);
     }
+
+    const tipoDetectado = detectarTipoTmdb(mediaType, data);
 
     return {
       ...item,
+      tipo:        tipoDetectado,
       sinopsis:    haveSynopsis ? item.sinopsis    : (data.overview    || ''),
       poster_path: item.poster_path || data.poster_path || null,
+      tmdb_id:     item.tmdb_id || data.id || null
     };
   } catch (err) {
     console.warn(`TMDB falló para "${item.titulo}":`, err);
