@@ -7,28 +7,17 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0b0d12" />
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e50914'/%3E%3Cstop offset='100%25' stop-color='%237a0006'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpolygon points='25,19 47,32 25,45' fill='%23ffffff'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="shortcut icon" href="favicon.svg" />
-
   <style>
-    /* ---------- Estilos específicos del admin ---------- */
     body { padding-top: 0; }
-
-    .admin-main {
-      padding: 92px 0 4rem;
-      min-height: 100vh;
-    }
-
-    .admin-login-wrap {
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
+    .admin-main { padding: 92px 0 4rem; min-height: 100vh; }
+    .admin-login-wrap { max-width: 420px; margin: 0 auto; }
     .admin-card {
       background: linear-gradient(180deg, var(--card), var(--bg-2));
       border: 1px solid var(--border);
@@ -38,21 +27,13 @@
     }
     .admin-card h2 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 1px;
-      margin-bottom: .3rem;
+      font-size: 1.8rem; letter-spacing: 1px; margin-bottom: .3rem;
     }
     .admin-card h3 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: .8px;
-      margin-bottom: 1rem;
+      font-size: 1.4rem; letter-spacing: .8px; margin-bottom: 1rem;
     }
-    .admin-card > p {
-      color: var(--muted);
-      font-size: .85rem;
-      margin-bottom: 1.2rem;
-    }
+    .admin-card > p { color: var(--muted); font-size: .85rem; margin-bottom: 1.2rem; }
 
     .admin-header {
       display: flex; flex-wrap: wrap; gap: 1rem;
@@ -60,149 +41,116 @@
       margin-bottom: 1.5rem;
     }
     .admin-header h2 { margin: 0; }
-    .admin-header p {
-      color: var(--muted);
-      font-size: .8rem;
-      margin-top: .2rem;
-    }
+    .admin-header p { color: var(--muted); font-size: .8rem; margin-top: .2rem; }
 
-    /* Formularios */
     .form-group { display: flex; flex-direction: column; gap: .35rem; }
-    .form-group label {
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .form-group label { font-size: .75rem; font-weight: 600; color: var(--muted); }
     .form-group input,
     .form-group textarea,
     .form-group select {
-      width: 100%;
-      padding: .7rem .9rem;
-      border-radius: 10px;
-      background: #0e1119;
-      border: 1px solid var(--border);
-      color: var(--text);
+      width: 100%; padding: .7rem .9rem;
+      border-radius: 10px; background: #0e1119;
+      border: 1px solid var(--border); color: var(--text);
       font-size: .88rem;
       transition: border-color .2s ease, box-shadow .2s ease;
     }
     .form-group input:focus,
     .form-group textarea:focus,
     .form-group select:focus {
-      outline: none;
-      border-color: rgba(229,9,20,.6);
+      outline: none; border-color: rgba(229,9,20,.6);
       box-shadow: 0 0 0 3px rgba(229,9,20,.13);
     }
     .form-group textarea { resize: vertical; min-height: 88px; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.2rem; }
     @media (min-width: 640px) {
       .form-grid { grid-template-columns: 1fr 1fr; }
       .form-group.full { grid-column: 1 / -1; }
     }
 
-    .form-actions {
-      display: flex; flex-wrap: wrap; gap: .6rem;
-      align-items: center;
-    }
-
-    .msg {
-      margin-top: .8rem;
-      font-size: .82rem;
-      min-height: 1.2em;
-    }
+    .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .msg { margin-top: .8rem; font-size: .82rem; min-height: 1.2em; }
     .msg.success { color: #4ade80; }
     .msg.error   { color: #ff7b81; }
 
-    /* Lista de productos */
     .product-row {
       display: flex; flex-wrap: wrap; gap: .8rem;
       align-items: center; justify-content: space-between;
-      padding: .8rem 0;
-      border-bottom: 1px dashed var(--border);
+      padding: .8rem 0; border-bottom: 1px dashed var(--border);
     }
     .product-row:last-child { border-bottom: none; }
-
-    .product-info {
-      flex: 1; min-width: 200px;
-      font-size: .88rem;
-    }
+    .product-info { flex: 1; min-width: 200px; font-size: .88rem; }
     .product-info strong { color: #fff; }
     .product-info .yr { color: var(--muted); font-size: .8rem; margin-left: .3rem; }
 
     .type-badge {
-      display: inline-block;
-      font-size: .6rem; font-weight: 700;
+      display: inline-block; font-size: .6rem; font-weight: 700;
       letter-spacing: .06em; text-transform: uppercase;
-      padding: .15rem .4rem;
-      border-radius: 5px;
-      background: rgba(255,183,3,.14);
-      color: var(--gold);
-      border: 1px solid rgba(255,183,3,.35);
-      margin-left: .4rem;
+      padding: .15rem .4rem; border-radius: 5px;
+      background: rgba(255,183,3,.14); color: var(--gold);
+      border: 1px solid rgba(255,183,3,.35); margin-left: .4rem;
     }
 
     .product-actions { display: flex; gap: .4rem; }
-    .product-actions .btn {
-      padding: .4rem .8rem;
-      font-size: .74rem;
-    }
-
-    .list-empty {
-      color: var(--muted);
-      font-size: .85rem;
-      text-align: center;
-      padding: 1.5rem 0;
-    }
-
-    .loading-text {
-      color: var(--muted);
-      font-size: .85rem;
-      text-align: center;
-      padding: 1rem 0;
+    .product-actions .btn { padding: .4rem .8rem; font-size: .74rem; }
+    .list-empty, .loading-text {
+      color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem 0;
     }
 
     .btn-sm-outline {
-      border: 1px solid var(--border-2);
-      background: transparent;
-      color: var(--text);
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: border-color .2s, color .2s;
+      border: 1px solid var(--border-2); background: transparent;
+      color: var(--text); border-radius: 999px; cursor: pointer;
+      font-weight: 600; transition: border-color .2s, color .2s;
+      padding: .4rem .8rem; font-size: .74rem;
     }
     .btn-sm-outline:hover { border-color: var(--gold); color: var(--gold); }
 
     .btn-sm-red {
       border: 1px solid transparent;
       background: linear-gradient(135deg, #e50914, #ff3b30);
-      color: #fff;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
+      color: #fff; border-radius: 999px; cursor: pointer;
+      font-weight: 600; padding: .4rem .8rem; font-size: .74rem;
     }
     .btn-sm-red:hover { opacity: .9; }
 
     .nav-right-link {
-      font-size: .82rem;
-      color: var(--muted);
-      text-decoration: none;
-      padding: .5rem .9rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      transition: border-color .2s, color .2s;
+      font-size: .82rem; color: var(--muted); text-decoration: none;
+      padding: .5rem .9rem; border: 1px solid var(--border);
+      border-radius: 999px; transition: border-color .2s, color .2s;
     }
     .nav-right-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* --- Extras para subida de imagen y TMDB --- */
+    .upload-row {
+      display: flex; flex-wrap: wrap; gap: .8rem; align-items: center;
+    }
+    .upload-preview {
+      width: 64px; height: 92px; border-radius: 10px;
+      background: #0e1119; border: 1px solid var(--border);
+      display: grid; place-items: center; overflow: hidden;
+      flex-shrink: 0; font-size: 1.4rem; color: var(--muted);
+    }
+    .upload-preview img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .file-label {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .55rem .9rem; border-radius: 999px;
+      border: 1px solid var(--border-2); background: rgba(255,255,255,.04);
+      color: var(--text); font-size: .78rem; font-weight: 600; cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .file-label:hover { border-color: var(--gold); color: var(--gold); }
+    .file-label input { display: none; }
+
+    .tmdb-row {
+      display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-end;
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- Navbar simplificado -->
   <header class="navbar scrolled">
     <div class="container nav-inner">
       <a href="index.html" class="logo" aria-label="CopyRey - Inicio">
@@ -215,9 +163,7 @@
 
   <main class="admin-main">
 
-    <!-- ============================================================
-         VISTA LOGIN
-         ============================================================ -->
+    <!-- LOGIN -->
     <div id="loginView">
       <div class="container admin-login-wrap">
         <div class="admin-card">
@@ -239,9 +185,7 @@
       </div>
     </div>
 
-    <!-- ============================================================
-         VISTA ADMIN
-         ============================================================ -->
+    <!-- ADMIN -->
     <div id="adminView" style="display:none">
       <div class="container">
 
@@ -253,19 +197,21 @@
           <button id="logoutBtn" class="btn btn-outline">Cerrar sesión</button>
         </div>
 
-        <!-- Formulario añadir / editar -->
         <div class="admin-card">
           <h3 id="formTitle">Añadir producto</h3>
           <form id="productForm" novalidate>
             <div class="form-grid">
+
               <div class="form-group full">
                 <label for="fTitulo">Título *</label>
                 <input type="text" id="fTitulo" required />
               </div>
+
               <div class="form-group">
                 <label for="fAnio">Año *</label>
                 <input type="number" id="fAnio" required />
               </div>
+
               <div class="form-group">
                 <label for="fTipo">Tipo *</label>
                 <select id="fTipo" required>
@@ -274,42 +220,74 @@
                   <option value="Serie">Serie</option>
                 </select>
               </div>
+
+              <!-- Autocompletar con TMDB -->
+              <div class="form-group full">
+                <label>Autocompletar sinopsis y póster desde TMDB</label>
+                <div class="tmdb-row">
+                  <button type="button" class="btn btn-outline" id="tmdbSearchBtn">
+                    🔍 Buscar en TMDB con el título y año
+                  </button>
+                  <span id="tmdbStatus" class="msg" style="margin:0"></span>
+                </div>
+              </div>
+
               <div class="form-group full">
                 <label for="fGeneros">Géneros (separados por coma)</label>
                 <input type="text" id="fGeneros" placeholder="Drama, Acción, Ciencia Ficción" />
               </div>
+
               <div class="form-group">
                 <label for="fCalidad">Calidad</label>
                 <input type="text" id="fCalidad" value="1080p" />
               </div>
+
               <div class="form-group">
                 <label for="fAudio">Audio</label>
                 <input type="text" id="fAudio" value="Dual A" />
               </div>
+
               <div class="form-group full">
                 <label for="fSinopsis">Sinopsis</label>
-                <textarea id="fSinopsis" rows="4" placeholder="Si lo dejas vacío y tienes TMDB configurado, se trae automáticamente."></textarea>
+                <textarea id="fSinopsis" rows="4" placeholder="Se rellena sola si buscas en TMDB o la escribes a mano."></textarea>
               </div>
+
+              <!-- Imagen: subir archivo o pegar URL -->
               <div class="form-group full">
-                <label for="fImagenUrl">URL de imagen (opcional)</label>
-                <input type="url" id="fImagenUrl" placeholder="https://ejemplo.com/poster.jpg" />
+                <label>Póster / Imagen</label>
+                <div class="upload-row">
+                  <div class="upload-preview" id="imgPreview">🖼️</div>
+                  <div style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:.5rem;">
+                    <label class="file-label">
+                      📤 Subir imagen desde mi PC
+                      <input type="file" id="fFile" accept="image/*" />
+                    </label>
+                    <input type="url" id="fImagenUrl" placeholder="O pega una URL: https://ejemplo.com/poster.jpg" />
+                    <span id="uploadStatus" class="msg" style="margin:0"></span>
+                  </div>
+                </div>
               </div>
+
               <div class="form-group">
-                <label for="fEmoji">Emoji</label>
+                <label for="fEmoji">Emoji (respaldo si no hay imagen)</label>
                 <input type="text" id="fEmoji" value="🎬" maxlength="4" />
               </div>
+
               <div class="form-group">
                 <label for="fColor1">Color 1 (hex)</label>
                 <input type="text" id="fColor1" value="#2b1055" />
               </div>
+
               <div class="form-group">
                 <label for="fColor2">Color 2 (hex)</label>
                 <input type="text" id="fColor2" value="#0b0d12" />
               </div>
+
               <div class="form-group">
                 <label for="fTmdbId">TMDB ID (opcional)</label>
                 <input type="number" id="fTmdbId" placeholder="Ej. 693134" />
               </div>
+
               <div class="form-group full">
                 <label for="fPosterPath">TMDB poster_path (opcional)</label>
                 <input type="text" id="fPosterPath" placeholder="Ej. /abc123.jpg" />
@@ -324,7 +302,6 @@
           </form>
         </div>
 
-        <!-- Lista -->
         <div class="admin-card">
           <h3>Productos existentes (<span id="countProducts">0</span>)</h3>
           <div id="productsList"></div>
@@ -337,11 +314,11 @@
 
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-    import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+    import { SUPABASE_URL, SUPABASE_ANON_KEY, TMDB_API_KEY } from './config.js';
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const TMDB_ENABLED = Boolean(TMDB_API_KEY) && !TMDB_API_KEY.startsWith('TU_');
 
-    /* ---------- DOM refs ---------- */
     const $  = (s) => document.querySelector(s);
     const loginView   = $('#loginView');
     const adminView   = $('#adminView');
@@ -357,13 +334,19 @@
     const productsList= $('#productsList');
     const countProducts= $('#countProducts');
 
+    const imgPreview   = $('#imgPreview');
+    const fFile        = $('#fFile');
+    const fImagenUrl   = $('#fImagenUrl');
+    const uploadStatus = $('#uploadStatus');
+
+    const tmdbSearchBtn = $('#tmdbSearchBtn');
+    const tmdbStatus    = $('#tmdbStatus');
+
     let editingId = null;
     let allProducts = [];
+    let uploadedImageUrl = null;
 
-
-    /* =========================================================
-       AUTENTICACIÓN
-       ========================================================= */
+    /* ---------- AUTENTICACIÓN ---------- */
     async function checkSession() {
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
@@ -406,10 +389,125 @@
       loginForm.reset();
     });
 
+    /* ---------- SUBIR IMAGEN A SUPABASE STORAGE (bucket: product) ---------- */
+    function setPreview(url) {
+      if (url) {
+        imgPreview.innerHTML = `<img src="${escapeHTML(url)}" alt="Vista previa">`;
+      } else {
+        imgPreview.innerHTML = '🖼️';
+      }
+    }
 
-    /* =========================================================
-       LISTAR PRODUCTOS
-       ========================================================= */
+    fImagenUrl.addEventListener('input', () => {
+      const url = fImagenUrl.value.trim();
+      if (url) {
+        uploadedImageUrl = null;
+        setPreview(url);
+      }
+    });
+
+    fFile.addEventListener('change', async () => {
+      const file = fFile.files[0];
+      if (!file) return;
+
+      uploadStatus.textContent = 'Subiendo imagen...';
+      uploadStatus.className = 'msg';
+
+      try {
+        const ext = file.name.split('.').pop().toLowerCase();
+        const fileName = `poster_${Date.now()}.${ext}`;
+
+        const { data, error } = await supabase.storage
+          .from('product')
+          .upload(fileName, file, { cacheControl: '3600', upsert: false });
+
+        if (error) throw error;
+
+        const { data: pub } = supabase.storage
+          .from('product')
+          .getPublicUrl(data.path);
+
+        uploadedImageUrl = pub.publicUrl;
+        fImagenUrl.value = pub.publicUrl;
+        setPreview(pub.publicUrl);
+
+        uploadStatus.textContent = '✅ Imagen subida correctamente.';
+        uploadStatus.className = 'msg success';
+      } catch (err) {
+        console.error(err);
+        uploadStatus.textContent = '❌ Error subiendo: ' + err.message;
+        uploadStatus.className = 'msg error';
+      }
+    });
+
+    /* ---------- BUSCAR EN TMDB DESDE EL ADMIN ---------- */
+    tmdbSearchBtn.addEventListener('click', async () => {
+      if (!TMDB_ENABLED) {
+        tmdbStatus.textContent = 'Falta TMDB_API_KEY en config.js';
+        tmdbStatus.className = 'msg error';
+        return;
+      }
+
+      const titulo = $('#fTitulo').value.trim();
+      const anio   = parseInt($('#fAnio').value, 10);
+      const tipo   = $('#fTipo').value;
+
+      if (!titulo) {
+        tmdbStatus.textContent = 'Escribe primero el título.';
+        tmdbStatus.className = 'msg error';
+        return;
+      }
+
+      tmdbStatus.textContent = 'Buscando en TMDB...';
+      tmdbStatus.className = 'msg';
+
+      try {
+        const isMovie  = tipo === 'Pelicula';
+        const endpoint = isMovie ? 'movie' : 'tv';
+        const yearParam = anio ? (isMovie ? `year=${anio}` : `first_air_date_year=${anio}`) : '';
+
+        const searchRes = await fetch(
+          `https://api.themoviedb.org/3/search/${endpoint}?api_key=${TMDB_API_KEY}&language=es-ES&query=${encodeURIComponent(titulo)}&${yearParam}`
+        );
+        const searchData = await searchRes.json();
+        const first = searchData.results && searchData.results[0];
+
+        if (!first) {
+          tmdbStatus.textContent = 'No se encontró en TMDB.';
+          tmdbStatus.className = 'msg error';
+          return;
+        }
+
+        const detailsRes = await fetch(
+          `https://api.themoviedb.org/3/${endpoint}/${first.id}?api_key=${TMDB_API_KEY}&language=es-ES`
+        );
+        const details = await detailsRes.json();
+
+        $('#fTmdbId').value = first.id;
+        if (details.overview) $('#fSinopsis').value = details.overview;
+
+        if (details.poster_path) {
+          $('#fPosterPath').value = details.poster_path;
+          const fullUrl = `https://image.tmdb.org/t/p/w500${details.poster_path}`;
+          fImagenUrl.value = fullUrl;
+          setPreview(fullUrl);
+        }
+
+        if (!anio && (details.release_date || details.first_air_date)) {
+          const dateStr = details.release_date || details.first_air_date;
+          $('#fAnio').value = dateStr.slice(0, 4);
+        }
+
+        tmdbStatus.textContent = '✅ Datos traídos de TMDB.';
+        tmdbStatus.className = 'msg success';
+      } catch (err) {
+        console.error(err);
+        tmdbStatus.textContent = 'Error TMDB: ' + err.message;
+        tmdbStatus.className = 'msg error';
+      }
+    });
+
+    /* ---------- LISTAR PRODUCTOS ---------- */
     async function loadProducts() {
       productsList.innerHTML = '<p class="loading-text">Cargando…</p>';
 
@@ -446,10 +544,7 @@
       `).join('');
     }
 
-
-    /* =========================================================
-       GUARDAR (crear o actualizar)
-       ========================================================= */
+    /* ---------- GUARDAR ---------- */
     productForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       formMsg.textContent = '';
@@ -501,10 +596,7 @@
       await loadProducts();
     });
 
-
-    /* =========================================================
-       EDITAR / BORRAR
-       ========================================================= */
+    /* ---------- EDITAR / BORRAR ---------- */
     productsList.addEventListener('click', async (e) => {
       const editBtn = e.target.closest('[data-edit]');
       if (editBtn) {
@@ -542,6 +634,8 @@
       $('#fTmdbId').value     = p.tmdb_id || '';
       $('#fPosterPath').value = p.poster_path || '';
 
+      setPreview(p.imagen_url || null);
+
       editingId = id;
       formTitle.textContent = 'Editar producto';
       saveBtn.textContent = 'Actualizar producto';
@@ -559,6 +653,9 @@
       $('#fEmoji').value   = '🎬';
       $('#fColor1').value  = '#2b1055';
       $('#fColor2').value  = '#0b0d12';
+      uploadStatus.textContent = '';
+      tmdbStatus.textContent = '';
+      setPreview(null);
 
       editingId = null;
       formTitle.textContent = 'Añadir producto';
@@ -566,10 +663,6 @@
       cancelBtn.style.display = 'none';
     }
 
-
-    /* =========================================================
-       HELPERS
-       ========================================================= */
     function escapeHTML(str = '') {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -579,8 +672,6 @@
         .replace(/'/g, '&#39;');
     }
 
-
-    /* ---------- INIT ---------- */
     checkSession();
   </script>
 </body>
