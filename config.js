@@ -1,6 +1,5 @@
 /* =====================================================================
    CopyRey — config.js
-   Credenciales compartidas por script.js y admin.html
    ===================================================================== */
 
 export const SUPABASE_URL      = 'https://zkufwcfvqikejjqbcdko.supabase.co';
@@ -8,4 +7,5 @@ export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 
 export const WHATSAPP_NUMBER   = '5351271278';
 
-export const TMDB_API_KEY      = 'b9ae546d1ec3e28fb1598d41c05db59d';
+/* TMDB: usa el "Token de acceso de lectura a la API" (el largo que empieza por eyJ...) */
+export const TMDB_READ_TOKEN   = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiOWFlNTQ2ZDFlYzNlMjhmYjE1OThkNDFjMDVkYjU5ZCIsIm5iZiI6MTc5ODU0OTQyMy44MjUsInN1YiI6IjZiMzNhZmFmMGMxNDZiMGVhYjAzZTFhMSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.jyXix2dCMrp3xYD0gA76Lcs2uPJrOp7oOKkJWW2eWJ0';

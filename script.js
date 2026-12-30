@@ -1,18 +1,14 @@
 /* =====================================================================
-   CopyRey — script.js  (VERSIÓN FINAL)
-   ---------------------------------------------------------------------
-   ✅ Importa credenciales desde config.js
-   ✅ Supabase + TMDB + WhatsApp listos
-   ✅ Si Supabase tiene sinopsis/póster, los usa; si faltan, TMDB completa
+   CopyRey — script.js  (VERSIÓN FINAL con Bearer Token TMDB)
    ===================================================================== */
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-import { SUPABASE_URL, SUPABASE_ANON_KEY, WHATSAPP_NUMBER, TMDB_API_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, WHATSAPP_NUMBER, TMDB_READ_TOKEN } from './config.js';
 
 /* ---------- CONFIGURACIÓN LOCAL ---------- */
 const DEFAULT_MSG   = 'Hola CopyRey, quiero información sobre el catálogo y precios';
 const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w500';
-const TMDB_ENABLED  = Boolean(TMDB_API_KEY) && !TMDB_API_KEY.startsWith('TU_');
+const TMDB_ENABLED  = Boolean(TMDB_READ_TOKEN) && !TMDB_READ_TOKEN.startsWith('PEGA_');
 
 /* ---------- CLIENTE SUPABASE ---------- */
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -87,11 +83,15 @@ function closeMobileMenu() {
 
 
 /* =====================================================================
-   TMDB (opcional: solo completa lo que falte en Supabase)
+   TMDB (usa Bearer Token en el header Authorization)
    ===================================================================== */
 async function tmdbFetch(path) {
-  const url = `https://api.themoviedb.org/3${path}?api_key=${TMDB_API_KEY}&language=es-ES`;
-  const res = await fetch(url);
+  const res = await fetch(`https://api.themoviedb.org/3${path}?language=es-ES`, {
+    headers: {
+      Authorization: `Bearer ${TMDB_READ_TOKEN}`,
+      accept: 'application/json'
+    }
+  });
   if (!res.ok) throw new Error(`TMDB ${res.status}`);
   return res.json();
 }
@@ -151,10 +151,6 @@ async function loadProductos() {
 
 /* =====================================================================
    RESOLVER URL DE IMAGEN
-   Prioridad:
-     1. imagen_url (URL completa manual desde Supabase/admin)
-     2. poster_path (si ya es URL completa, tal cual; si no, TMDB)
-     3. null → degradado + emoji
    ===================================================================== */
 function resolvePoster(item) {
   if (item.imagen_url && String(item.imagen_url).trim()) {
