@@ -1,6 +1,7 @@
 /* =====================================================================
    CopyRey — script.js
    Sinopsis recortada (~185 caracteres) con "... Leer más"
+   + Lightbox al hacer clic en el póster
    ===================================================================== */
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
@@ -305,10 +306,19 @@ function cardHTML(item) {
             onerror="this.style.display='none';this.parentElement.classList.remove('has-img')">`
     : '';
 
+  const zoomAttrs = hasPoster
+    ? `data-zoom-src="${escapeHTML(posterUrl)}"
+       data-zoom-title="${titulo} [${anio}]"
+       role="button"
+       tabindex="0"
+       aria-label="Ampliar imagen de ${titulo}"`
+    : '';
+
   return `
     <article class="card">
       <div class="poster ${hasPoster ? 'has-img' : ''}"
-           style="--p1:${color1};--p2:${color2}">
+           style="--p1:${color1};--p2:${color2}"
+           ${zoomAttrs}>
         ${posterHTML}
         <span class="badge badge-quality">${calidad}</span>
         <span class="badge badge-audio">${audio}</span>
@@ -405,10 +415,86 @@ document.addEventListener('click', (e) => {
 
 
 /* =====================================================================
+   LIGHTBOX (AMPLIAR PÓSTER AL HACER CLIC)
+   ===================================================================== */
+function initLightbox() {
+  if (document.getElementById('lightbox')) return;
+
+  const lb = document.createElement('div');
+  lb.id = 'lightbox';
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Vista ampliada del póster');
+  lb.innerHTML = `
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar">✕</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  `;
+  document.body.appendChild(lb);
+
+  const img = lb.querySelector('#lightboxImg');
+  const caption = lb.querySelector('#lightboxCaption');
+
+  function open(src, title) {
+    img.src = src;
+    img.alt = title || 'Póster ampliado';
+    caption.textContent = title || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      img.src = '';
+      caption.textContent = '';
+    }, 200);
+  }
+
+  /* Abrir al hacer clic en el póster */
+  document.addEventListener('click', (e) => {
+    const poster = e.target.closest('.poster[data-zoom-src]');
+    if (!poster) return;
+    const src = poster.dataset.zoomSrc;
+    const title = poster.dataset.zoomTitle || '';
+    if (src) open(src, title);
+  });
+
+  /* Abrir con teclado (Enter / Espacio) */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const poster = e.target.closest?.('.poster[data-zoom-src]');
+      if (poster && document.activeElement === poster) {
+        e.preventDefault();
+        const src = poster.dataset.zoomSrc;
+        const title = poster.dataset.zoomTitle || '';
+        if (src) open(src, title);
+      }
+    }
+  });
+
+  /* Cerrar con clic en fondo, botón o Escape */
+  lb.addEventListener('click', (e) => {
+    if (e.target.closest('[data-lightbox-close]')) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+}
+
+
+/* =====================================================================
    INIT
    ===================================================================== */
 $('#currentYear').textContent = new Date().getFullYear();
 
 initNavbar();
 initWaLinks();
+initLightbox();
 renderAll();
