@@ -3,582 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CopyRey — Panel de administración</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <title>CopyRey — Novedades del paquete</title>
+  <meta name="description" content="CopyRey: lo que va entrando al paquete. Películas, novelas y series nuevas con sus sinopsis, en 1080p/4K y audio Dual." />
   <meta name="theme-color" content="#0b0d12" />
 
+  <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
   <link rel="stylesheet" href="styles.css" />
 
+  <!-- Estilo solo para el botón Admin -->
   <style>
-    /* ---------- Estilos específicos del admin ---------- */
-    body { padding-top: 0; }
-
-    .admin-main {
-      padding: 92px 0 4rem;
-      min-height: 100vh;
-    }
-
-    .admin-login-wrap {
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .admin-card {
-      background: linear-gradient(180deg, var(--card), var(--bg-2));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .admin-card h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 1px;
-      margin-bottom: .3rem;
-    }
-    .admin-card h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: .8px;
-      margin-bottom: 1rem;
-    }
-    .admin-card > p {
-      color: var(--muted);
-      font-size: .85rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .admin-header {
-      display: flex; flex-wrap: wrap; gap: 1rem;
-      align-items: center; justify-content: space-between;
-      margin-bottom: 1.5rem;
-    }
-    .admin-header h2 { margin: 0; }
-    .admin-header p {
-      color: var(--muted);
-      font-size: .8rem;
-      margin-top: .2rem;
-    }
-
-    /* Formularios */
-    .form-group { display: flex; flex-direction: column; gap: .35rem; }
-    .form-group label {
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      padding: .7rem .9rem;
-      border-radius: 10px;
-      background: #0e1119;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: .88rem;
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: rgba(229,9,20,.6);
-      box-shadow: 0 0 0 3px rgba(229,9,20,.13);
-    }
-    .form-group textarea { resize: vertical; min-height: 88px; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-    }
-    @media (min-width: 640px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .form-group.full { grid-column: 1 / -1; }
-    }
-
-    .form-actions {
-      display: flex; flex-wrap: wrap; gap: .6rem;
+    .admin-btn {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .msg {
-      margin-top: .8rem;
-      font-size: .82rem;
-      min-height: 1.2em;
-    }
-    .msg.success { color: #4ade80; }
-    .msg.error   { color: #ff7b81; }
-
-    /* Lista de productos */
-    .product-row {
-      display: flex; flex-wrap: wrap; gap: .8rem;
-      align-items: center; justify-content: space-between;
-      padding: .8rem 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .product-row:last-child { border-bottom: none; }
-
-    .product-info {
-      flex: 1; min-width: 200px;
-      font-size: .88rem;
-    }
-    .product-info strong { color: #fff; }
-    .product-info .yr { color: var(--muted); font-size: .8rem; margin-left: .3rem; }
-
-    .type-badge {
-      display: inline-block;
-      font-size: .6rem; font-weight: 700;
-      letter-spacing: .06em; text-transform: uppercase;
-      padding: .15rem .4rem;
-      border-radius: 5px;
-      background: rgba(255,183,3,.14);
-      color: var(--gold);
-      border: 1px solid rgba(255,183,3,.35);
-      margin-left: .4rem;
-    }
-
-    .product-actions { display: flex; gap: .4rem; }
-    .product-actions .btn {
-      padding: .4rem .8rem;
-      font-size: .74rem;
-    }
-
-    .list-empty {
-      color: var(--muted);
-      font-size: .85rem;
-      text-align: center;
-      padding: 1.5rem 0;
-    }
-
-    .loading-text {
-      color: var(--muted);
-      font-size: .85rem;
-      text-align: center;
-      padding: 1rem 0;
-    }
-
-    .btn-sm-outline {
-      border: 1px solid var(--border-2);
-      background: transparent;
-      color: var(--text);
-      border-radius: 999px;
-      cursor: pointer;
+      gap: .3rem;
+      padding: .4rem .75rem;
+      font-size: .72rem;
       font-weight: 600;
-      transition: border-color .2s, color .2s;
-    }
-    .btn-sm-outline:hover { border-color: var(--gold); color: var(--gold); }
-
-    .btn-sm-red {
-      border: 1px solid transparent;
-      background: linear-gradient(135deg, #e50914, #ff3b30);
-      color: #fff;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .btn-sm-red:hover { opacity: .9; }
-
-    .nav-right-link {
-      font-size: .82rem;
       color: var(--muted);
-      text-decoration: none;
-      padding: .5rem .9rem;
+      background: rgba(255,255,255,.04);
       border: 1px solid var(--border);
       border-radius: 999px;
-      transition: border-color .2s, color .2s;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
     }
-    .nav-right-link:hover { border-color: var(--gold); color: var(--gold); }
+    .admin-btn:hover {
+      color: var(--gold);
+      border-color: rgba(255,183,3,.45);
+      background: rgba(255,183,3,.08);
+    }
+    @media (max-width: 1023px) {
+      .admin-btn-desktop { display: none; }
+    }
+    @media (max-width: 420px) {
+      .admin-btn span { display: none; }
+      .admin-btn { padding: .38rem .55rem; }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- Navbar simplificado -->
-  <header class="navbar scrolled">
+  <!-- ============================================================
+       HEADER / NAVBAR FIJO
+       ============================================================ -->
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="logo" aria-label="CopyRey - Inicio">
+
+      <a href="#inicio" class="logo" aria-label="CopyRey - Inicio">
         <span class="logo-mark" aria-hidden="true">▶</span>
         <span>Copy<span class="logo-roy">Rey</span></span>
       </a>
-      <a href="index.html" class="nav-right-link">← Volver al sitio</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#peliculas">Películas</a>
+        <a href="#novelas">Novelas</a>
+        <a href="#series">Series</a>
+        <a href="#contacto">Contacto</a>
+
+        <!-- Acciones móvil -->
+        <div class="nav-mobile-cta">
+          <a class="admin-btn" href="admin.html" title="Panel de administración">
+            ⚙️ <span>Admin</span>
+          </a>
+          <a class="btn btn-red" data-wa-link target="_blank" rel="noopener">
+            Pedir por WhatsApp
+          </a>
+        </div>
+      </nav>
+
+      <!-- Acciones desktop (derecha) -->
+      <div class="nav-actions">
+        <a href="admin.html" class="admin-btn admin-btn-desktop" title="Panel de administración">
+          ⚙️ <span>Admin</span>
+        </a>
+        <a class="btn btn-red" data-wa-link target="_blank" rel="noopener">
+          Pedir por WhatsApp
+        </a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main class="admin-main">
 
-    <!-- ============================================================
-         VISTA LOGIN
-         ============================================================ -->
-    <div id="loginView">
-      <div class="container admin-login-wrap">
-        <div class="admin-card">
-          <h2>Iniciar sesión</h2>
-          <p>Acceso restringido al administrador de CopyRey.</p>
-          <form id="loginForm">
-            <div class="form-group" style="margin-bottom:1rem">
-              <label for="loginEmail">Email</label>
-              <input type="email" id="loginEmail" autocomplete="username" required />
-            </div>
-            <div class="form-group" style="margin-bottom:1.2rem">
-              <label for="loginPassword">Contraseña</label>
-              <input type="password" id="loginPassword" autocomplete="current-password" required />
-            </div>
-            <button type="submit" class="btn btn-red">Entrar</button>
-            <p id="loginError" class="msg error"></p>
-          </form>
-        </div>
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="container">
+
+      <h1>
+        Lo último que entra al paquete —
+        <span class="neon">CopyRey</span>
+      </h1>
+
+      <p class="hero-sub">
+        Películas, novelas y series recién agregadas, con su sinopsis,
+        en 1080p / 4K y audio Dual. Todo organizado por género.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#peliculas" class="btn btn-red btn-lg">Ver Novedades</a>
+        <a class="btn btn-outline btn-lg" data-wa-link target="_blank" rel="noopener">
+          Consultar por WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PELÍCULAS NUEVAS
+       ============================================================ -->
+  <section class="section" id="peliculas">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="eyebrow">Recién agregado</span>
+        <h2>Películas Nuevas</h2>
+        <p>Estrenos y clásicos recién sumados al paquete, con su sinopsis completa.</p>
+      </div>
+
+      <div class="content-grid" id="gridPeliculas"></div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       NOVELAS NUEVAS
+       ============================================================ -->
+  <section class="section" id="novelas">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="eyebrow">Recién agregado</span>
+        <h2>Novelas Nuevas</h2>
+        <p>Telenovelas, K-Dramas y Turcas recién agregadas al paquete.</p>
+      </div>
+
+      <div class="content-grid" id="gridNovelas"></div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERIES NUEVAS
+       ============================================================ -->
+  <section class="section" id="series">
+    <div class="container">
+
+      <div class="section-head">
+        <span class="eyebrow">Recién agregado</span>
+        <h2>Series Nuevas</h2>
+        <p>Series y temporadas completas recién sumadas al paquete.</p>
+      </div>
+
+      <div class="content-grid" id="gridSeries"></div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA / CONTACTO
+       ============================================================ -->
+  <section class="section" id="contacto">
+    <div class="container">
+      <div class="cta-banner">
+        <span class="eyebrow">¿Quieres más?</span>
+        <h2>Pide el catálogo completo por WhatsApp</h2>
+        <p>Escríbenos y te enviamos la lista actualizada con todos los títulos disponibles.</p>
+        <a class="btn btn-red btn-lg" data-wa-link target="_blank" rel="noopener">
+          Pedir por WhatsApp
+        </a>
       </div>
     </div>
+  </section>
 
-    <!-- ============================================================
-         VISTA ADMIN
-         ============================================================ -->
-    <div id="adminView" style="display:none">
-      <div class="container">
 
-        <div class="admin-header">
-          <div>
-            <h2>Panel de administración</h2>
-            <p id="userEmail">—</p>
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#inicio" class="logo" aria-label="CopyRey - Inicio">
+            <span class="logo-mark" aria-hidden="true">▶</span>
+            <span>Copy<span class="logo-roy">Rey</span></span>
+          </a>
+          <p>Grabación, conversión y organización de contenido multimedia en discos duros de alta capacidad y memorias USB.</p>
+
+          <div class="socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="TikTok">tk</a>
+            <a href="#" aria-label="YouTube">yt</a>
           </div>
-          <button id="logoutBtn" class="btn btn-outline">Cerrar sesión</button>
         </div>
 
-        <!-- Formulario añadir / editar -->
-        <div class="admin-card">
-          <h3 id="formTitle">Añadir producto</h3>
-          <form id="productForm" novalidate>
-            <div class="form-grid">
-              <div class="form-group full">
-                <label for="fTitulo">Título *</label>
-                <input type="text" id="fTitulo" required />
-              </div>
-              <div class="form-group">
-                <label for="fAnio">Año *</label>
-                <input type="number" id="fAnio" required />
-              </div>
-              <div class="form-group">
-                <label for="fTipo">Tipo *</label>
-                <select id="fTipo" required>
-                  <option value="Pelicula">Película</option>
-                  <option value="Novela">Novela</option>
-                  <option value="Serie">Serie</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label for="fGeneros">Géneros (separados por coma)</label>
-                <input type="text" id="fGeneros" placeholder="Drama, Acción, Ciencia Ficción" />
-              </div>
-              <div class="form-group">
-                <label for="fCalidad">Calidad</label>
-                <input type="text" id="fCalidad" value="1080p" />
-              </div>
-              <div class="form-group">
-                <label for="fAudio">Audio</label>
-                <input type="text" id="fAudio" value="Dual A" />
-              </div>
-              <div class="form-group full">
-                <label for="fSinopsis">Sinopsis</label>
-                <textarea id="fSinopsis" rows="4" placeholder="Si lo dejas vacío y tienes TMDB configurado, se trae automáticamente."></textarea>
-              </div>
-              <div class="form-group full">
-                <label for="fImagenUrl">URL de imagen (opcional)</label>
-                <input type="url" id="fImagenUrl" placeholder="https://ejemplo.com/poster.jpg" />
-              </div>
-              <div class="form-group">
-                <label for="fEmoji">Emoji</label>
-                <input type="text" id="fEmoji" value="🎬" maxlength="4" />
-              </div>
-              <div class="form-group">
-                <label for="fColor1">Color 1 (hex)</label>
-                <input type="text" id="fColor1" value="#2b1055" />
-              </div>
-              <div class="form-group">
-                <label for="fColor2">Color 2 (hex)</label>
-                <input type="text" id="fColor2" value="#0b0d12" />
-              </div>
-              <div class="form-group">
-                <label for="fTmdbId">TMDB ID (opcional)</label>
-                <input type="number" id="fTmdbId" placeholder="Ej. 693134" />
-              </div>
-              <div class="form-group full">
-                <label for="fPosterPath">TMDB poster_path (opcional)</label>
-                <input type="text" id="fPosterPath" placeholder="Ej. /abc123.jpg" />
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-red" id="saveBtn">Guardar producto</button>
-              <button type="button" class="btn btn-outline" id="cancelBtn" style="display:none">Cancelar edición</button>
-            </div>
-            <p id="formMsg" class="msg"></p>
-          </form>
+        <div>
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#peliculas">Películas</a></li>
+            <li><a href="#novelas">Novelas</a></li>
+            <li><a href="#series">Series</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
         </div>
 
-        <!-- Lista -->
-        <div class="admin-card">
-          <h3>Productos existentes (<span id="countProducts">0</span>)</h3>
-          <div id="productsList"></div>
+        <div>
+          <h4>Atención</h4>
+          <ul class="footer-links">
+            <li><a data-wa-link target="_blank" rel="noopener" style="cursor:pointer">Pedir por WhatsApp</a></li>
+            <li><a href="#peliculas">Estrenos 2026</a></li>
+            <li><a href="#novelas">K-Dramas y Turcas</a></li>
+          </ul>
         </div>
 
       </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> CopyRey. Todos los derechos reservados.</span>
+        <span>Hecho con 🎬 para los amantes del cine.</span>
+      </div>
+
     </div>
-
-  </main>
-
-  <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-    import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
-
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    /* ---------- DOM refs ---------- */
-    const $  = (s) => document.querySelector(s);
-    const loginView   = $('#loginView');
-    const adminView   = $('#adminView');
-    const loginForm   = $('#loginForm');
-    const loginError  = $('#loginError');
-    const logoutBtn   = $('#logoutBtn');
-    const userEmail   = $('#userEmail');
-    const productForm = $('#productForm');
-    const formTitle   = $('#formTitle');
-    const formMsg     = $('#formMsg');
-    const saveBtn     = $('#saveBtn');
-    const cancelBtn   = $('#cancelBtn');
-    const productsList= $('#productsList');
-    const countProducts= $('#countProducts');
-
-    let editingId = null;
-    let allProducts = [];
+  </footer>
 
 
-    /* =========================================================
-       AUTENTICACIÓN
-       ========================================================= */
-    async function checkSession() {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        showAdmin(session.user.email);
-        await loadProducts();
-      } else {
-        showLogin();
-      }
-    }
+  <!-- ============================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       ============================================================ -->
+  <a class="wa-float" data-wa-link target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
 
-    function showLogin() {
-      loginView.style.display = 'block';
-      adminView.style.display = 'none';
-    }
-
-    function showAdmin(email) {
-      loginView.style.display = 'none';
-      adminView.style.display = 'block';
-      userEmail.textContent = 'Conectado como: ' + (email || '—');
-    }
-
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      loginError.textContent = '';
-      const email    = $('#loginEmail').value.trim();
-      const password = $('#loginPassword').value;
-
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        loginError.textContent = 'No se pudo iniciar sesión: ' + error.message;
-        return;
-      }
-      showAdmin(data.user.email);
-      await loadProducts();
-    });
-
-    logoutBtn.addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      showLogin();
-      loginForm.reset();
-    });
-
-
-    /* =========================================================
-       LISTAR PRODUCTOS
-       ========================================================= */
-    async function loadProducts() {
-      productsList.innerHTML = '<p class="loading-text">Cargando…</p>';
-
-      const { data, error } = await supabase
-        .from('productos')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        productsList.innerHTML = `<p class="msg error">Error: ${escapeHTML(error.message)}</p>`;
-        return;
-      }
-
-      allProducts = data || [];
-      countProducts.textContent = allProducts.length;
-
-      if (!allProducts.length) {
-        productsList.innerHTML = '<p class="list-empty">No hay productos todavía. Añade el primero arriba.</p>';
-        return;
-      }
-
-      productsList.innerHTML = allProducts.map(p => `
-        <div class="product-row">
-          <div class="product-info">
-            <strong>${escapeHTML(p.titulo || '—')}</strong>
-            <span class="yr">[${escapeHTML(p.anio || '—')}]</span>
-            <span class="type-badge">${escapeHTML(p.tipo || '—')}</span>
-          </div>
-          <div class="product-actions">
-            <button class="btn-sm-outline" data-edit="${p.id}">Editar</button>
-            <button class="btn-sm-red" data-delete="${p.id}">Borrar</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-
-    /* =========================================================
-       GUARDAR (crear o actualizar)
-       ========================================================= */
-    productForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      formMsg.textContent = '';
-      formMsg.className = 'msg';
-
-      const payload = {
-        titulo:      $('#fTitulo').value.trim(),
-        anio:        parseInt($('#fAnio').value, 10),
-        tipo:        $('#fTipo').value,
-        generos:     $('#fGeneros').value.trim(),
-        calidad:     $('#fCalidad').value.trim() || '1080p',
-        audio:       $('#fAudio').value.trim() || 'Dual A',
-        sinopsis:    $('#fSinopsis').value.trim() || null,
-        imagen_url:  $('#fImagenUrl').value.trim() || null,
-        emoji:       $('#fEmoji').value.trim() || '🎬',
-        color1:      $('#fColor1').value.trim() || '#2b1055',
-        color2:      $('#fColor2').value.trim() || '#0b0d12',
-        tmdb_id:     $('#fTmdbId').value ? parseInt($('#fTmdbId').value, 10) : null,
-        poster_path: $('#fPosterPath').value.trim() || null,
-      };
-
-      if (!payload.titulo || !payload.anio) {
-        formMsg.textContent = 'Título y año son obligatorios.';
-        formMsg.className = 'msg error';
-        return;
-      }
-
-      saveBtn.disabled = true;
-
-      let result;
-      if (editingId) {
-        result = await supabase.from('productos').update(payload).eq('id', editingId);
-      } else {
-        result = await supabase.from('productos').insert([payload]);
-      }
-
-      saveBtn.disabled = false;
-
-      if (result.error) {
-        formMsg.textContent = 'Error: ' + result.error.message;
-        formMsg.className = 'msg error';
-        return;
-      }
-
-      formMsg.textContent = editingId ? '✅ Producto actualizado.' : '✅ Producto añadido.';
-      formMsg.className = 'msg success';
-
-      resetForm();
-      await loadProducts();
-    });
-
-
-    /* =========================================================
-       EDITAR / BORRAR
-       ========================================================= */
-    productsList.addEventListener('click', async (e) => {
-      const editBtn = e.target.closest('[data-edit]');
-      if (editBtn) {
-        loadProductToForm(editBtn.dataset.edit);
-        return;
-      }
-
-      const delBtn = e.target.closest('[data-delete]');
-      if (delBtn) {
-        if (!confirm('¿Borrar este producto? Esta acción no se puede deshacer.')) return;
-        const { error } = await supabase.from('productos').delete().eq('id', delBtn.dataset.delete);
-        if (error) {
-          alert('Error: ' + error.message);
-          return;
-        }
-        await loadProducts();
-      }
-    });
-
-    function loadProductToForm(id) {
-      const p = allProducts.find(x => x.id === id);
-      if (!p) return;
-
-      $('#fTitulo').value     = p.titulo || '';
-      $('#fAnio').value       = p.anio || '';
-      $('#fTipo').value       = p.tipo || 'Pelicula';
-      $('#fGeneros').value    = p.generos || '';
-      $('#fCalidad').value    = p.calidad || '1080p';
-      $('#fAudio').value      = p.audio || 'Dual A';
-      $('#fSinopsis').value   = p.sinopsis || '';
-      $('#fImagenUrl').value  = p.imagen_url || '';
-      $('#fEmoji').value      = p.emoji || '🎬';
-      $('#fColor1').value     = p.color1 || '#2b1055';
-      $('#fColor2').value     = p.color2 || '#0b0d12';
-      $('#fTmdbId').value     = p.tmdb_id || '';
-      $('#fPosterPath').value = p.poster_path || '';
-
-      editingId = id;
-      formTitle.textContent = 'Editar producto';
-      saveBtn.textContent = 'Actualizar producto';
-      cancelBtn.style.display = 'inline-flex';
-
-      productForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    cancelBtn.addEventListener('click', () => resetForm());
-
-    function resetForm() {
-      productForm.reset();
-      $('#fCalidad').value = '1080p';
-      $('#fAudio').value   = 'Dual A';
-      $('#fEmoji').value   = '🎬';
-      $('#fColor1').value  = '#2b1055';
-      $('#fColor2').value  = '#0b0d12';
-
-      editingId = null;
-      formTitle.textContent = 'Añadir producto';
-      saveBtn.textContent = 'Guardar producto';
-      cancelBtn.style.display = 'none';
-    }
-
-
-    /* =========================================================
-       HELPERS
-       ========================================================= */
-    function escapeHTML(str = '') {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-
-    /* ---------- INIT ---------- */
-    checkSession();
-  </script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

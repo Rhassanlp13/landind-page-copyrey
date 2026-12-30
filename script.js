@@ -1,27 +1,18 @@
 /* =====================================================================
-   CopyRey — script.js  (VERSIÓN FINAL LISTA PARA USAR)
+   CopyRey — script.js  (VERSIÓN FINAL)
    ---------------------------------------------------------------------
-   ✅ Supabase URL y anon key configuradas
-   ✅ WhatsApp configurado: 5351271278
-   ✅ TMDB opcional: si no pones API key, usa sinopsis/imagen manuales
-   ✅ Soporta imagen manual con columna `imagen_url` en Supabase
+   ✅ Importa credenciales desde config.js
+   ✅ Supabase + TMDB + WhatsApp listos
+   ✅ Si Supabase tiene sinopsis/póster, los usa; si faltan, TMDB completa
    ===================================================================== */
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, WHATSAPP_NUMBER, TMDB_API_KEY } from './config.js';
 
-/* ---------- CONFIGURACIÓN ---------- */
-const SUPABASE_URL      = 'https://zkufwcfvqikejjqbcdko.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InprdWZ3Y2Z2cWlrZWpqcWJjZGtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTM3MDgsImV4cCI6MjExNDIyOTcwOH0.ohRHQXAuC7vg5bpxyiB8rcFFiIDyScC27cG007A-b0M';
-
-const WHATSAPP_NUMBER   = '5351271278'; // ✅ Tu número (sin +, sin espacios)
-
-/* TMDB (opcional): si lo dejas así, no se usa la API y todo sale de Supabase */
-const TMDB_API_KEY      = 'TU_TMDB_API_KEY';
-const TMDB_IMG_BASE     = 'https://image.tmdb.org/t/p/w500';
-
-const DEFAULT_MSG = 'Hola CopyRey, quiero información sobre el catálogo y precios';
-
-const TMDB_ENABLED = Boolean(TMDB_API_KEY) && !TMDB_API_KEY.startsWith('TU_');
+/* ---------- CONFIGURACIÓN LOCAL ---------- */
+const DEFAULT_MSG   = 'Hola CopyRey, quiero información sobre el catálogo y precios';
+const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w500';
+const TMDB_ENABLED  = Boolean(TMDB_API_KEY) && !TMDB_API_KEY.startsWith('TU_');
 
 /* ---------- CLIENTE SUPABASE ---------- */
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -161,8 +152,8 @@ async function loadProductos() {
 /* =====================================================================
    RESOLVER URL DE IMAGEN
    Prioridad:
-     1. imagen_url (URL completa manual desde Supabase)
-     2. poster_path (si ya es URL completa, se usa tal cual; si no, TMDB)
+     1. imagen_url (URL completa manual desde Supabase/admin)
+     2. poster_path (si ya es URL completa, tal cual; si no, TMDB)
      3. null → degradado + emoji
    ===================================================================== */
 function resolvePoster(item) {
